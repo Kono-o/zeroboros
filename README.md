@@ -52,7 +52,7 @@ printf 'Authorization: Bearer %s\n' "$(cat ~/.config/boros/read.key)" | curl -fs
 
 ## Widget or lamp
 
-Poll every 30–60 seconds. Map green to online, red to offline, and amber to unknown. Offline means the PC has not reported in 90 seconds. Possible causes include power loss, a PC crash, internet failure or a stopped agent. The service cannot distinguish these or verify AVNC availability.
+Poll every 30–60 seconds. Map green to online, red to offline, and amber to unknown. Offline means the PC has not reported in 75 seconds. Possible causes include power loss, a PC crash, internet failure or a stopped agent. The service cannot distinguish these or verify AVNC availability.
 
 ```js
 async function lampColor(base, readKey) {
@@ -70,7 +70,7 @@ async function lampColor(base, readKey) {
 
 ## Maintenance
 
-Raw samples expire after seven days on the next heartbeat. Outage intervals persist. The read API returns up to 100 completed outages and the ongoing outage. To subscribe, open the dashboard on Android Chrome, tap Enable alerts, and allow notifications. Cloudflare checks every minute and pushes once per detected outage and once when the heartbeat resumes. Clear site permissions to stop alerts.
+Raw samples expire after seven days on the next heartbeat. Outage intervals persist. The read API returns up to 100 completed outages and the ongoing outage. To subscribe, open the dashboard on Android Chrome, tap Enable alerts, and allow notifications. Cloudflare checks every 15 seconds and pushes once per detected outage and once when the heartbeat resumes. Clear site permissions to stop alerts.
 
 - Inspect with `systemctl --user status boros.timer` and `journalctl --user -u boros.service -n 20`.
 - Pause with `systemctl --user disable --now boros.timer`. Restart with `systemctl --user enable --now boros.timer`.
@@ -83,4 +83,4 @@ Force restart requires an active browser session, explicit confirmation and re-e
 
 Inspect with `systemctl list-timers boros-control.timer`. A skipped condition is normal when there is no command. Disable with `sudo systemctl disable --now boros-control.timer`. The poller runs as the non-login boros-control account. Keep /etc/boros-control.key private.
 
-Install Boros from Android Chrome and open it from the launcher. Enable alerts, then use Test notification to inspect Android attribution. Android/Chrome decide whether to delegate notification display to the installed WebAPK.
+Install Boros from Android Chrome and open it from the launcher. Enable alerts, then use Test notification to send a real push after 10 seconds and inspect Android attribution. Android/Chrome decide whether to delegate notification display to the installed WebAPK.

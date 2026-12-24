@@ -14,7 +14,7 @@ try {
  console.log('manifest',await p.locator('link[rel=manifest]').count())
  assert.deepEqual((await session.send('Page.getInstallabilityErrors')).installabilityErrors,[]);console.log('Chrome installability OK')
  await p.waitForFunction(()=>navigator.serviceWorker.controller!=null,null,{timeout:10000})
- const urls=await p.evaluate(async()=> (await (await caches.open('boros-shell-7')).keys()).map(r=>new URL(r.url).pathname))
+ const urls=await p.evaluate(async()=> (await (await caches.open('boros-shell-8')).keys()).map(r=>new URL(r.url).pathname))
  console.log('cached',urls)
  assert.equal(urls.length,8)
  await context.setOffline(true)

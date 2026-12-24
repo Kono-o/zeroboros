@@ -1,5 +1,5 @@
-const version='boros-shell-7'
-const shell=['/','/app.js?v=7','/style.css?v=7','/mono.woff2','/mark.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png']
+const version='boros-shell-8'
+const shell=['/','/app.js?v=8','/style.css?v=8','/mono.woff2','/mark.svg','/manifest.webmanifest','/icon-192.png','/icon-512.png']
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(shell)
@@ -18,6 +18,9 @@ self.addEventListener('fetch',event=>{
 })
 self.addEventListener('push',event=>{
  const data=event.data.json()
+ if(data.state==='test')return event.waitUntil(self.registration.showNotification('Boros · Test',{
+  body:'Real alerts will arrive like this, even with the app closed.',icon:'/icon-192.png',badge:'/badge.png',tag:'boros-test'
+ }))
  const up=data.state==='online',time=data.time??data
  const stamp=new Date(time*1000).toLocaleString()
  event.waitUntil(self.registration.showNotification(up?'Boros · Ouroboros back online':'Boros · Ouroboros offline',{

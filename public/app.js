@@ -56,7 +56,7 @@ function plot(fraction){
   g.strokeStyle=g.fillStyle=color;g.lineWidth=3;g.beginPath()
   let prev=0
   for(const m of points){
-   if(m.t-prev>90){g.moveTo(x(m.t),y(m[field]));g.fillRect(x(m.t)-4,y(m[field])-4,8,8)}else g.lineTo(x(m.t),y(m[field]))
+   if(m.t-prev>75){g.moveTo(x(m.t),y(m[field]));g.fillRect(x(m.t)-4,y(m[field])-4,8,8)}else g.lineTo(x(m.t),y(m[field]))
    prev=m.t
   }
   g.stroke()
@@ -224,7 +224,7 @@ $('#restartForm').onsubmit=async e=>{
 }
 $('#testPush').onclick=async()=>{
  try{
-  const reg=await navigator.serviceWorker.ready
-  await reg.showNotification('Boros · Test',{body:'Ouroboros notifications are enabled.',icon:'/icon-192.png',badge:'/badge.png',tag:'boros-test'})
- }catch{$('#pushStatus').textContent='Check notification permissions for Boros.'}
+  await api('test-push',{})
+  $('#pushStatus').textContent='Test alert coming in about 10 seconds. Close the app or lock your phone now.'
+ }catch(e){$('#pushStatus').textContent=e.message}
 }
