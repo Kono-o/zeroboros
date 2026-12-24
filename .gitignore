@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+__pycache__/
+wrangler.jsonc
+keys.json
+agent.json
+*.key
+*.rfbauth
+.env*
+.dev.vars*

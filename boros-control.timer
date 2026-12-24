@@ -1,0 +1,7 @@
+[Unit]
+Description=Check Boros for confirmed restart requests
+[Timer]
+OnCalendar=*-*-* *:*:00,15,30,45
+AccuracySec=1s
+[Install]
+WantedBy=timers.target

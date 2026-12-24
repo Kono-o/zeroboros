@@ -1,0 +1,14 @@
+[Unit]
+Description=Boros one-time reboot check
+After=network-online.target
+[Service]
+Type=oneshot
+User=boros-control
+Group=boros-control
+ProtectSystem=strict
+ExecCondition=/bin/sh -c '/usr/bin/python3 -I /usr/local/lib/boros/poll.py; test $$? -eq 42'
+ExecStart=+/usr/bin/systemctl --no-block --check-inhibitors=no reboot
+TimeoutStartSec=13
+PrivateTmp=yes
+ProtectHome=yes
+NoNewPrivileges=yes

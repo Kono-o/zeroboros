@@ -1,0 +1,21 @@
+{
+  "name": "boros",
+  "version": "1.0.0",
+  "description": "PC availability monitor on Cloudflare Workers",
+  "scripts": {
+    "test": "node test.mjs && node control-test.mjs && wrangler d1 execute zero-boros --local --file schema.sql && node runtime-test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "wrangler": "^4.177.0"
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "^2.0.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1"
+  },
+  "private": true
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><meta name="referrer" content="no-referrer">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><title>Boros · Ouroboros</title><link rel="icon" href="/mark.svg">
+<link rel="preload" href="/mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css?v=7">
+</head><body>
+<header><div class="bar row"><div class="brand"><img src="/mark.svg" alt="">boros</div><span class="clock" id="clock"></span><button id="lock" hidden>Lock</button></div></header>
+<div class="wrap">
+<button id="install" hidden>Install Boros <span>↓</span></button>
+<p id="notice" role="alert"></p>
+<form id="gate" method="post"><input type="hidden" autocomplete="username" value="ouroboros" name="username">
+<div class="login-art" aria-hidden="true"><img src="/mark.svg" alt=""></div>
+<div class="prompt">[ 01 ] &nbsp; linux mint</div>
+<h1>Ouroboros<span class="cursor"></span></h1>
+<p>Stay signed in for 30 days on this device.</p>
+<label for="key">Password</label><input id="key" type="password" placeholder="Dashboard password" name="password" required autocomplete="current-password" spellcheck="false">
+<button class="primary">Open dashboard <span>→</span></button>
+</form>
+<main hidden>
+<section class="hero">
+<div class="row"><span class="prompt">[ 01 ] &nbsp; linux mint</span><strong id="state" role="status">Connecting</strong></div>
+<h1>Ouroboros<span class="cursor"></span></h1>
+<div class="row meta"><span id="seen"></span><button id="refresh" aria-label="Refresh readings">↻ Refresh</button></div>
+</section>
+<div class="grid">
+<article><h2>CPU</h2><output></output><div class="meter"></div></article>
+<article><h2>Memory</h2><output></output><div class="meter"></div></article>
+<article><h2>CPU temp</h2><output></output><div class="meter"></div></article>
+<article><h2>Boot uptime</h2><output></output><div id="boot"></div></article>
+</div>
+<section class="chart">
+<div class="row"><h2>Activity</h2><div class="ranges" aria-label="Chart time range"><button data-hours="1" aria-pressed="true">1h</button><button data-hours="6" aria-pressed="false">6h</button><button data-hours="24" aria-pressed="false">24h</button></div></div>
+<div class="legend"><span>CPU</span><span>RAM</span><small id="point">Usage %</small></div>
+<canvas role="img" aria-label="CPU and memory usage over time"></canvas>
+<div id="axis" class="row"></div>
+</section>
+<div class="bottom">
+<section><div class="row"><h2>Availability</h2><span id="availability"></span></div>
+<div id="timeline" aria-hidden="true"></div><p id="period"></p>
+<div class="row"><h2>History</h2><small>Last 16</small></div>
+<div class="ranges history" aria-label="History type"><button data-list="outages" aria-pressed="true">Outages</button><button data-list="samples" aria-pressed="false">Readings</button></div>
+<div id="events"></div></section>
+<section class="push"><h2>Phone alerts</h2>
+<p id="pushStatus" role="status">Get notified when Ouroboros goes offline and when it comes back.</p>
+<button class="primary" id="alerts">Enable alerts <span>↗</span></button>
+<button hidden id="testPush">Test notification</button>
+<div class="power"><h2>Power</h2><p id="powerStatus" role="status">Checking PC connection…</p>
+<button class="danger" id="restart" disabled>Force restart PC</button></div>
+</section></div>
+<dialog id="confirm"><form id="restartForm" method="post">
+<h2>Restart Ouroboros?</h2>
+<p>Linux will close apps and ignore shutdown blockers. Unsaved work may be lost and AVNC will disconnect.</p>
+<label for="repeat">Dashboard password</label>
+<input type="password" id="repeat" autocomplete="current-password" required>
+<p id="restartError" role="alert"></p>
+<div class="row"><button type="button" id="cancel">Cancel</button><button class="danger" type="submit">Force restart</button></div>
+</form></dialog>
+</main>
+</div><script type="module" src="/app.js?v=7"></script></body></html>

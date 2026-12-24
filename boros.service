@@ -1,0 +1,7 @@
+[Unit]
+Description=Boros PC availability and metrics
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I %h/.local/lib/boros/agent.py %h/.config/boros/agent.json
+NoNewPrivileges=yes
+TimeoutStartSec=22
